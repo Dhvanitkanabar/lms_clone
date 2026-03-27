@@ -25,63 +25,65 @@ export default function Navbar() {
 
   return (
     <nav className="bg-[#080808] border-b border-[#1f1f1f] sticky top-0 z-50">
-      <div className="max-w-[1400px] mx-auto px-6">
+      <div className="max-w-[1200px] mx-auto px-6">
         <div className="flex items-center justify-between h-14">
 
-          {/* Logo */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-[11px] font-extrabold text-white">
-              DA
+          {/* Left Side: Logo + Links */}
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-[11px] font-extrabold text-white">
+                DA
+              </div>
+              <span className="text-white font-bold text-sm">Student</span>
             </div>
-            <span className="text-white font-bold text-sm">Student</span>
+
+            {/* Desktop Nav Links */}
+            <div className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => navigate(link.path)}
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                    isActive(link.path)
+                      ? 'bg-[#1f1f1f] text-white'
+                      : 'text-gray-400 hover:text-white bg-transparent border-none'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              ))}
+
+              {/* More dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setMoreOpen(!moreOpen)}
+                  className="flex items-center gap-1 px-3 py-1.5 text-sm font-semibold text-gray-400 hover:text-white bg-transparent border-none cursor-pointer"
+                >
+                  More <span className="text-xs">▾</span>
+                </button>
+                {moreOpen && (
+                  <div className="absolute top-[110%] left-0 bg-[#111111] border border-[#222] rounded-xl p-1.5 min-w-[200px] z-50 shadow-xl">
+                    {moreLinks.map((link) => (
+                      <button
+                        key={link.label}
+                        onClick={() => { navigate(link.path); setMoreOpen(false); }}
+                        className="block w-full text-left px-3.5 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-[#1a1a1a] rounded-lg cursor-pointer bg-transparent border-none"
+                      >
+                        {link.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          {/* Desktop Nav Links */}
-          <div className="flex items-center gap-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => navigate(link.path)}
-                className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-                  isActive(link.path)
-                    ? 'bg-[#1f1f1f] text-white'
-                    : 'text-gray-400 hover:text-white bg-transparent border-none'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
-
-            {/* More dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setMoreOpen(!moreOpen)}
-                className="flex items-center gap-1 px-3 py-1.5 text-sm font-semibold text-gray-400 hover:text-white bg-transparent border-none cursor-pointer"
-              >
-                More <span className="text-xs">▾</span>
-              </button>
-              {moreOpen && (
-                <div className="absolute top-[110%] right-0 bg-[#111111] border border-[#222] rounded-xl p-1.5 min-w-[200px] z-50 shadow-xl">
-                  {moreLinks.map((link) => (
-                    <button
-                      key={link.label}
-                      onClick={() => { navigate(link.path); setMoreOpen(false); }}
-                      className="block w-full text-left px-3.5 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-[#1a1a1a] rounded-lg cursor-pointer bg-transparent border-none"
-                    >
-                      {link.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Right: Settings + Hamburger */}
+          {/* Right: Settings + Hamburger (Only mobile) */}
           <div className="flex items-center gap-3">
             <Settings size={18} className="text-gray-400 cursor-pointer hover:text-white transition-colors" />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-400 hover:text-white bg-transparent border-none cursor-pointer flex items-center"
+              className="md:hidden text-gray-400 hover:text-white bg-transparent border-none cursor-pointer flex items-center"
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>

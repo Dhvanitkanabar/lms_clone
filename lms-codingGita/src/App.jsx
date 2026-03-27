@@ -10,8 +10,10 @@ function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/student-dashboard" element={<StudentDashboard />} />
-      <Route path="/attendance" element={<Attendance />} />
+      <Route path="/student" element={<StudentDashboard />} />
+      <Route path="/student/attendance" element={<Attendance />} />
+      <Route path="/student/calendar" element={<Attendance />} /> {/* Placeholder if missing */}
+      <Route path="/student/chat" element={<Attendance />} /> {/* Placeholder if missing */}
     </Routes>
   );
 }

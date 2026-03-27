@@ -36,7 +36,7 @@ export default function StudentDashboard() {
     <div className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-sans">
       <Navbar />
 
-      <main className="max-w-[960px] mx-auto px-4 py-4 flex flex-col gap-2.5">
+      <main className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-2.5">
 
         {/* ── TOP STATS ROW ── */}
         <div className="grid grid-cols-3 gap-2.5">
