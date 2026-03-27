@@ -14,7 +14,7 @@ export default function Attendance() {
     <div className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-sans">
       <Navbar />
 
-      <main className="max-w-[1200px] mx-auto px-6 py-6">
+      <main className="max-w-[960px] mx-auto px-4 py-6">
 
         {/* Overview Card */}
         <div className="bg-[#141414] border border-[#222] rounded-xl px-6 py-5">

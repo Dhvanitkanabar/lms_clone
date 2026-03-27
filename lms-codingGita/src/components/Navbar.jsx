@@ -2,20 +2,6 @@ import React, { useState } from 'react';
 import { Menu, X, Settings } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-const navLinks = [
-  { label: "Dashboard",  path: "/student-dashboard" },
-  { label: "Attendance", path: "/attendance" },
-  { label: "Calendar",   path: "/calendar" },
-  { label: "Chat",       path: "/chat" },
-];
-
-const moreLinks = [
-  { label: "Semester Attendance",     path: "/semester-attendance" },
-  { label: "Feedback",                path: "/feedback" },
-  { label: "Weekly Subject Feedback", path: "/weekly-feedback" },
-  { label: "Apply Leave",             path: "/apply-leave" },
-];
-
 export default function Navbar() {
   const [isOpen,   setIsOpen]   = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -44,33 +30,33 @@ export default function Navbar() {
 
             {/* Desktop Nav Links */}
             <div className="hidden md:flex items-center gap-1">
-              <div
+              <button
                 onClick={() => navigate("/student-dashboard")}
                 className={isActive("/student-dashboard")}
               >
                 Dashboard
-              </div>
+              </button>
 
-              <div
+              <button
                 onClick={() => navigate("/attendance")}
                 className={isActive("/attendance")}
               >
                 Attendance
-              </div>
+              </button>
 
-              <div
+              <button
                 onClick={() => navigate("/attendance")}
                 className={isActive("/calendar-placeholder")}
               >
                 Calendar
-              </div>
+              </button>
 
-              <div
+              <button
                 onClick={() => navigate("/attendance")}
                 className={isActive("/chat-placeholder")}
               >
                 Chat
-              </div>
+              </button>
 
               {/* More dropdown */}
               <div className="relative group">
@@ -119,8 +105,8 @@ export default function Navbar() {
               <button onClick={() => setIsOpen(false)} className="text-gray-400 bg-transparent border-none cursor-pointer"><X size={22} /></button>
             </div>
             <div className="flex flex-col gap-1">
-              <div onClick={() => { navigate("/student-dashboard"); setIsOpen(false); }} className={isActive("/student-dashboard")}>Dashboard</div>
-              <div onClick={() => { navigate("/attendance"); setIsOpen(false); }} className={isActive("/attendance")}>Attendance</div>
+              <button onClick={() => { navigate("/student-dashboard"); setIsOpen(false); }} className={isActive("/student-dashboard")}>Dashboard</button>
+              <button onClick={() => { navigate("/attendance"); setIsOpen(false); }} className={isActive("/attendance")}>Attendance</button>
               <hr className="border-[#1f1f1f] my-2" />
               <button className="text-left px-4 py-3 text-sm text-red-400 bg-transparent border-none cursor-pointer">Logout</button>
             </div>

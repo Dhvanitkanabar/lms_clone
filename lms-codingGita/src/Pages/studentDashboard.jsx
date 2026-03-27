@@ -38,7 +38,7 @@ export default function StudentDashboard() {
     <div className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-sans">
       <Navbar />
 
-      <main className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-2.5">
+      <main className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-2.5">
 
         {/* ── TOP STATS ROW ── */}
         <div className="grid grid-cols-3 gap-2.5">
@@ -76,13 +76,15 @@ export default function StudentDashboard() {
         </div>
 
         {/* ── 2-COLUMN: PROFILE LEFT | SUBJECTS RIGHT ── */}
-        <div className="grid gap-2.5" style={{ gridTemplateColumns: '2fr 5fr' }}>
+        <div className="grid grid-cols-[2fr_5fr] gap-2.5">
 
           {/* LEFT: Profile Card */}
           <div className="bg-[#141414] border border-[#222] rounded-xl p-4 self-start">
             <div className="flex items-center gap-3.5 mb-3.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-base font-extrabold text-white shrink-0">
-                DK
+<div
+  className="w-12 h-12 rounded-full flex items-center justify-center text-base font-extrabold text-white shrink-0"
+  style={{ background: "linear-gradient(to right, #6366f1, #a855f7)" }}
+>                DK
               </div>
               <div>
                 <p className="text-[15px] font-extrabold text-white leading-snug">{user.name}</p>
