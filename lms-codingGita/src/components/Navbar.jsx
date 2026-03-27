@@ -21,7 +21,12 @@ export default function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const navigate  = useNavigate();
   const location  = useLocation();
-  const isActive  = (path) => location.pathname === path;
+
+  const isActive = (path) => {
+    return location.pathname === path
+      ? "px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer bg-[#1f1f1f] text-white"
+      : "px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer text-gray-400 hover:text-white bg-transparent border-none";
+  };
 
   return (
     <nav className="bg-[#080808] border-b border-[#1f1f1f] sticky top-0 z-50">
@@ -39,22 +44,36 @@ export default function Navbar() {
 
             {/* Desktop Nav Links */}
             <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => navigate(link.path)}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-                    isActive(link.path)
-                      ? 'bg-[#1f1f1f] text-white'
-                      : 'text-gray-400 hover:text-white bg-transparent border-none'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              ))}
+              <div
+                onClick={() => navigate("/student-dashboard")}
+                className={isActive("/student-dashboard")}
+              >
+                Dashboard
+              </div>
+
+              <div
+                onClick={() => navigate("/attendance")}
+                className={isActive("/attendance")}
+              >
+                Attendance
+              </div>
+
+              <div
+                onClick={() => navigate("/attendance")}
+                className={isActive("/calendar-placeholder")}
+              >
+                Calendar
+              </div>
+
+              <div
+                onClick={() => navigate("/attendance")}
+                className={isActive("/chat-placeholder")}
+              >
+                Chat
+              </div>
 
               {/* More dropdown */}
-              <div className="relative">
+              <div className="relative group">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
                   className="flex items-center gap-1 px-3 py-1.5 text-sm font-semibold text-gray-400 hover:text-white bg-transparent border-none cursor-pointer"
@@ -63,15 +82,12 @@ export default function Navbar() {
                 </button>
                 {moreOpen && (
                   <div className="absolute top-[110%] left-0 bg-[#111111] border border-[#222] rounded-xl p-1.5 min-w-[200px] z-50 shadow-xl">
-                    {moreLinks.map((link) => (
-                      <button
-                        key={link.label}
-                        onClick={() => { navigate(link.path); setMoreOpen(false); }}
-                        className="block w-full text-left px-3.5 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-[#1a1a1a] rounded-lg cursor-pointer bg-transparent border-none"
-                      >
-                        {link.label}
-                      </button>
-                    ))}
+                    <div
+                      onClick={() => { navigate("/attendance"); setMoreOpen(false); }}
+                      className="block w-full text-left px-3.5 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-[#1a1a1a] rounded-lg cursor-pointer bg-transparent border-none"
+                    >
+                      Semester Attendance
+                    </div>
                   </div>
                 )}
               </div>
@@ -103,19 +119,9 @@ export default function Navbar() {
               <button onClick={() => setIsOpen(false)} className="text-gray-400 bg-transparent border-none cursor-pointer"><X size={22} /></button>
             </div>
             <div className="flex flex-col gap-1">
-              {[...navLinks, ...moreLinks].map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => { navigate(link.path); setIsOpen(false); }}
-                  className={`text-left px-4 py-3 rounded-xl text-sm font-medium cursor-pointer bg-transparent border-none ${
-                    isActive(link.path) ? 'bg-[#1f1f1f] text-white' : 'text-gray-400'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              ))}
+              <div onClick={() => { navigate("/student-dashboard"); setIsOpen(false); }} className={isActive("/student-dashboard")}>Dashboard</div>
+              <div onClick={() => { navigate("/attendance"); setIsOpen(false); }} className={isActive("/attendance")}>Attendance</div>
               <hr className="border-[#1f1f1f] my-2" />
-              <button className="text-left px-4 py-3 text-sm text-gray-400 bg-transparent border-none cursor-pointer">View Profile</button>
               <button className="text-left px-4 py-3 text-sm text-red-400 bg-transparent border-none cursor-pointer">Logout</button>
             </div>
           </div>

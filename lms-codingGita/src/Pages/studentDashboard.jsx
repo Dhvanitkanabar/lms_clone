@@ -1,7 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 
 export default function StudentDashboard() {
+  const navigate = useNavigate();
   const user = {
     name: "DHVANIT ASHISHBHAI KANABAR",
     email: "dhvanitkanabar@gmail.com",
@@ -107,7 +109,12 @@ export default function StudentDashboard() {
           <div className="bg-[#141414] border border-[#222] rounded-xl p-4">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-[15px] font-bold text-white">Subjects</h2>
-              <button className="text-sm text-gray-500 hover:text-white transition-colors bg-transparent border-none cursor-pointer">View attendance</button>
+              <button 
+                onClick={() => navigate("/attendance")}
+                className="text-sm text-gray-500 hover:text-white transition-colors bg-transparent border-none cursor-pointer"
+              >
+                View attendance
+              </button>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               {subjects.map((sub) => (
