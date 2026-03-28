@@ -45,15 +45,15 @@ export default function Navbar() {
               </button>
 
               <button
-                onClick={() => navigate("/attendance")}
-                className={isActive("/calendar-placeholder")}
-              >
-                Calendar
+                 onClick={() => navigate("/student/calendar")} 
+                 className={isActive("/student/calendar")}      
+                >
+                  Calendar
               </button>
 
               <button
-                onClick={() => navigate("/attendance")}
-                className={isActive("/chat-placeholder")}
+                onClick={() => navigate("/chat")}            
+                className={isActive("/chat")}                
               >
                 Chat
               </button>
