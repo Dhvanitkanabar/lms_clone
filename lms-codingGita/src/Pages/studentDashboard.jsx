@@ -79,30 +79,34 @@ export default function StudentDashboard() {
         <div className="grid grid-cols-[2fr_5fr] gap-2.5">
 
           {/* LEFT: Profile Card */}
-          <div className="bg-[#141414] border border-[#222] rounded-xl p-4 self-start">
-            <div className="flex items-center gap-3.5 mb-3.5">
-<div
-  className="w-12 h-12 rounded-full flex items-center justify-center text-base font-extrabold text-white shrink-0"
-  style={{ background: "linear-gradient(to right, #6366f1, #a855f7)" }}
->                DK
-              </div>
-              <div>
-                <p className="text-[15px] font-extrabold text-white leading-snug">{user.name}</p>
-                <p className="text-sm text-gray-500 mt-1">{user.email}</p>
+          <div className="bg-[#141414] border border-[#222] rounded-xl p-6 h-full flex flex-col">
+            <div className="flex items-center gap-4 mb-6">
+              <img 
+                src="https://res.cloudinary.com/dpfd095bf/image/upload/v1775022519/profile_photo_h7rgy9.jpg" 
+                alt="Student" 
+                className="w-14 h-14 rounded-full bg-zinc-800 object-cover border border-zinc-700"
+              />
+              <div className="overflow-hidden">
+                <p className="text-[17px] font-bold text-white leading-tight break-words">{user.name}</p>
+                <p className="text-[13px] text-zinc-500 mt-1 truncate">{user.email}</p>
               </div>
             </div>
-            <div className="flex flex-col gap-3.5">
+            
+            {/* Divider */}
+            <div className="h-px bg-zinc-800/50 -mx-6 mb-6" />
+
+            <div className="flex flex-col gap-5 flex-grow">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">Mobile</span>
-                <span className="text-sm text-gray-300 font-semibold">{user.mobile}</span>
+                <span className="text-[13px] text-zinc-500 font-medium">Mobile</span>
+                <span className="text-[13px] text-zinc-300 font-semibold">{user.mobile}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">DOB</span>
-                <span className="text-sm text-gray-300 font-semibold">{user.dob}</span>
+                <span className="text-[13px] text-zinc-500 font-medium">DOB</span>
+                <span className="text-[13px] text-zinc-300 font-semibold">{user.dob}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">University</span>
-                <span className="text-sm text-white font-extrabold">{user.university}</span>
+                <span className="text-[13px] text-zinc-500 font-medium">University</span>
+                <span className="text-[13px] text-white font-bold">{user.university}</span>
               </div>
             </div>
           </div>

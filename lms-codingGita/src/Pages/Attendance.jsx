@@ -2,51 +2,49 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 
 export default function Attendance() {
-  const today = new Date().toISOString().split('T')[0]; // 2026-03-25
+  const today = '2026-03-31';
 
   const todayAttendance = [
-    { id: 'SU0204', name: 'OOPS(C++)',                     status: 'present' },
-    { id: 'SU0203', name: 'NoSQL Database(MongoDB/Redis)', status: 'present' },
-    { id: 'SU0202', name: 'NodeJS',                        status: 'present' },
+    { id: 'SU0207', name: 'Industry Readiness 01', markedBy: 'Reena', status: 'present' },
+    { id: 'SU0208', name: 'Industry Readiness 02', markedBy: 'Reena', status: 'present' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-sans">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-indigo-500/30">
       <Navbar />
 
-      <main className="max-w-[960px] mx-auto px-4 py-6">
+      <main className="max-w-7xl mx-auto px-8 py-10 font-sans">
+        {/* Overview Container */}
+        <div className="bg-[#141414] border border-[#222] rounded-xl px-7 py-6 shadow-2xl">
+          <h1 className="text-[17px] font-bold text-white mb-6">Overview</h1>
 
-        {/* Overview Card */}
-        <div className="bg-[#141414] border border-[#222] rounded-xl px-6 py-5">
-          <h2 className="text-[17px] font-bold text-white mb-5">Overview</h2>
-
-          {/* Inner box */}
+          {/* Today's Attendance Inner box */}
           <div className="bg-[#0f0f0f] border border-[#1e1e1e] rounded-xl px-5 py-5">
-            <p className="text-base font-bold text-white">Today's Attendance</p>
-            <p className="text-[13px] text-gray-500 mt-0.5">Date: {today}</p>
+            <h2 className="text-base font-bold text-white mb-1">Today's Attendance</h2>
+            <p className="text-[13px] text-gray-500 mb-5 font-medium tracking-tight">Date: {today}</p>
 
-            <div className="flex flex-col gap-2.5 mt-5">
-              {todayAttendance.map((subject) => (
-                <div
-                  key={subject.id}
-                  className="flex justify-between items-center bg-[#141414] border border-[#1e1e1e] rounded-lg px-4 py-3.5"
+            <div className="flex flex-col gap-2.5">
+              {todayAttendance.map((item, index) => (
+                <div 
+                  key={index} 
+                  className="flex justify-between items-center bg-[#141414] border border-[#1e1e1e] rounded-lg px-4 py-3.5 transition-all hover:border-[#333]"
                 >
-                  <span className="text-sm text-[#d0d0d0] font-medium">
-                    {subject.id} – {subject.name}
-                  </span>
-                  <span className={`text-xs font-bold px-3 py-1 rounded-md border ${
-                    subject.status === 'present'
-                      ? 'text-green-400 bg-[#052e16] border-[#166534]'
-                      : 'text-red-400 bg-[#2d0a0a] border-[#7f1d1d]'
-                  }`}>
-                    {subject.status}
-                  </span>
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm text-[#d0d0d0] font-medium tracking-tight">
+                      {item.id} - {item.name}
+                    </h3>
+                    <p className="text-[11px] text-zinc-500 font-medium">
+                      Marked by: {item.markedBy}
+                    </p>
+                  </div>
+                  <div className={`text-xs font-bold px-3 py-1 rounded-md border text-green-400 bg-[#052e16] border-[#166534] lowercase`}>
+                    {item.status}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
-
       </main>
     </div>
   );

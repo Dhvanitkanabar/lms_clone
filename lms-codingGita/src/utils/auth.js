@@ -12,8 +12,8 @@ export const loginDetails = (uid, password) => {
             name: "Student User",
         };
 
-        localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("coding_gita_user", JSON.stringify(user));
         return true;
     }
     return false;
-};
+};
